@@ -1,12 +1,20 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
 
 <title>Boîte Surprise Ménage</title>
 
 <style>
+
+*{
+box-sizing:border-box;
+}
 
 body{
 margin:0;
@@ -40,20 +48,23 @@ color:#607d8b;
 font-size:18px;
 }
 
-#closed,#full,#result{
+#closed,
+#full,
+#result{
 padding:22px;
 border-radius:18px;
 margin:22px 0;
 font-size:20px;
 }
 
-#closed,#full{
+#closed,
+#full{
 background:#fff3cd;
 }
 
 #result{
 background:#e8f5e9;
-font-size:25px;
+font-size:24px;
 font-weight:bold;
 }
 
@@ -107,10 +118,6 @@ text-align:center;
 outline:none;
 }
 
-#name:focus{
-border-color:#64b5f6;
-}
-
 #openBtn{
 display:none;
 margin:18px auto;
@@ -125,17 +132,12 @@ box-shadow:0 7px 16px #0003;
 cursor:pointer;
 }
 
-#openBtn:disabled{
-opacity:.5;
-cursor:not-allowed;
-}
-
 .boxes{
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:18px;
 margin:25px auto;
-max-width:700px;
+max-width:750px;
 }
 
 .box{
@@ -145,6 +147,8 @@ background:white;
 min-height:175px;
 cursor:pointer;
 box-shadow:0 8px 20px #0002;
+font-size:18px;
+font-weight:bold;
 }
 
 .box:disabled{
@@ -153,13 +157,21 @@ cursor:not-allowed;
 }
 
 .gift{
-font-size:75px;
+font-size:70px;
 display:block;
+margin-bottom:8px;
 }
 
 .num{
-font-weight:bold;
 color:#607d8b;
+}
+
+.nothing{
+background:#fff0f6;
+}
+
+.nothing .gift{
+font-size:60px;
 }
 
 .small{
@@ -178,13 +190,15 @@ min-height:145px;
 }
 
 .gift{
-font-size:60px;
+font-size:58px;
 }
 
 }
 
 </style>
+
 </head>
+
 
 <body>
 
@@ -192,20 +206,27 @@ font-size:60px;
 
 <div class="card">
 
-<h1>🎁 Boîte Surprise Ménage</h1>
+<h1>
+🎁 Boîte Surprise Ménage
+</h1>
 
 <p class="sub">
-Choisis ton groupe, écris ton prénom et ouvre ta boîte.
+
+Choisis ton groupe, écris ton prénom
+et ouvre ta boîte.
+
 </p>
 
-<div id="closed">
+
+<div
+id="closed">
 
 🔒 <b>Les boîtes sont fermées.</b>
 
 <br><br>
 
-Les tirages sont disponibles uniquement le
-<b>mercredi</b> et le <b>dimanche</b>.
+Les tirages sont disponibles uniquement
+le <b>mercredi</b> et le <b>dimanche</b>.
 
 </div>
 
@@ -237,7 +258,9 @@ onclick="selectGroup('garcons')">
 </div>
 
 
-<div id="groupInfo" class="small">
+<div
+id="groupInfo"
+class="small">
 
 Sélectionne ton groupe.
 
@@ -252,7 +275,6 @@ Sélectionne ton groupe.
 
 </label>
 
-
 <input
 id="name"
 type="text"
@@ -260,7 +282,6 @@ maxlength="30"
 placeholder="Ton prénom"
 autocomplete="off"
 >
-
 
 </div>
 
@@ -274,7 +295,10 @@ onclick="openRandomBox()">
 </button>
 
 
-<div id="boxes" class="boxes"></div>
+<div
+id="boxes"
+class="boxes">
+</div>
 
 
 <div
@@ -291,7 +315,7 @@ style="display:none">
 
 <p class="small">
 
-Une seule tâche par jeune et par jour.
+Une seule boîte par jeune et par jour.
 
 </p>
 
@@ -305,25 +329,6 @@ Une seule tâche par jeune et par jour.
 <script>
 
 
-const TASKS = {
-
-filles:[
-"🛁 SALLE DE BAIN DES FILLES",
-"🛋️ SALON + HALL"
-],
-
-garcons:[
-"🛁 SALLE DE BAIN",
-"🌳 JARDIN + POUBELLES",
-"🍽️ SALLE À MANGER",
-"🧺 ESCALIER ET BUANDERIE",
-"🛋️ SALON ET HALL",
-"🚗 VÉHICULE"
-]
-
-};
-
-
 const API_URL =
 "https://script.google.com/macros/s/AKfycbzLRE0n1-kRWC15vMrJbJ02kjufO0vS7c0mDe4qoOpc4mGmHTMSY1idYGWSZlHYheZD/exec";
 
@@ -333,23 +338,19 @@ let group = null;
 let used = [];
 
 
-function allowed(){
-
-const day =
-new Date().getDay();
-
-return day === 0 || day === 3;
-
-}
-
+/*************************************************
+ * CHOIX DU GROUPE
+ *************************************************/
 
 function selectGroup(g){
 
 group = g;
 
+
 document
 .querySelectorAll(".group")
-.forEach(x =>
+.forEach(
+x =>
 x.classList.remove("active")
 );
 
@@ -363,35 +364,48 @@ g === "filles"
 .classList.add("active");
 
 
-document.getElementById(
+document
+.getElementById(
 "groupInfo"
-).textContent =
+)
+.textContent =
 
 g === "filles"
 
-? "👧 Groupe filles — 2 tâches dédiées"
+? "👧 Groupe filles — 3 boîtes"
 
-: "👦 Groupe garçons — 6 tâches";
+: "👦 Groupe garçons — 6 boîtes";
 
 
-document.getElementById(
+document
+.getElementById(
 "nameBox"
-).style.display="block";
+)
+.style.display =
+"block";
 
 
-document.getElementById(
+document
+.getElementById(
 "openBtn"
-).style.display="block";
+)
+.style.display =
+"block";
 
 
-document.getElementById(
+document
+.getElementById(
 "result"
-).style.display="none";
+)
+.style.display =
+"none";
 
 
-document.getElementById(
+document
+.getElementById(
 "name"
-).value="";
+)
+.value = "";
 
 
 loadStatus();
@@ -399,22 +413,62 @@ loadStatus();
 }
 
 
+/*************************************************
+ * CHARGER LE STATUT
+ *************************************************/
+
 async function loadStatus(){
 
 try{
 
 const response =
 await fetch(
+
 API_URL +
 "?action=status&group=" +
 group
+
 );
+
 
 const data =
 await response.json();
 
+
+if(data.closed){
+
+document
+.getElementById("game")
+.style.display =
+"none";
+
+
+document
+.getElementById("closed")
+.style.display =
+"block";
+
+
+return;
+
+}
+
+
+document
+.getElementById("game")
+.style.display =
+"block";
+
+
+document
+.getElementById("closed")
+.style.display =
+"none";
+
+
 used =
 data.used || [];
+
 
 render();
 
@@ -422,9 +476,9 @@ render();
 
 catch(error){
 
-document.getElementById(
-"boxes"
-).innerHTML =
+document
+.getElementById("boxes")
+.innerHTML =
 "⚠️ Impossible de contacter le serveur.";
 
 }
@@ -432,41 +486,77 @@ document.getElementById(
 }
 
 
+/*************************************************
+ * AFFICHER LES BOÎTES
+ *************************************************/
+
 function render(){
 
 const tasks =
 TASKS[group];
 
-const boxes =
-document.getElementById(
-"boxes"
-);
 
-boxes.innerHTML="";
+const boxes =
+document
+.getElementById("boxes");
+
+
+boxes.innerHTML = "";
 
 
 tasks.forEach(
-(task,index)=>{
+(task,index) => {
 
 const button =
 document.createElement(
 "button"
 );
 
-button.className="box";
+
+button.className =
+"box";
+
+
+if(index === 2 && group === "filles"){
+
+button.classList.add(
+"nothing"
+);
+
+}
+
 
 button.disabled =
 used.includes(index);
 
+
+let icon =
+"🎁";
+
+
+if(
+group === "filles" &&
+index === 2
+){
+
+icon = "🌸";
+
+}
+
+
 button.innerHTML =
-`<span class="gift">🎁</span>
+
+`<span class="gift">
+${icon}
+</span>
+
 <span class="num">
-Boîte ${index+1}
+Boîte ${index + 1}
 </span>`;
 
 
 button.onclick =
-()=>pick(index);
+() => pick(index);
 
 
 boxes.appendChild(button);
@@ -475,35 +565,68 @@ boxes.appendChild(button);
 
 
 const full =
-document.getElementById(
-"full"
-);
+document
+.getElementById("full");
 
 
-if(used.length === tasks.length){
+if(
+used.length === tasks.length
+){
 
-full.style.display="block";
+full.style.display =
+"block";
+
 
 full.textContent =
-"🎉 Toutes les tâches de ce groupe ont été attribuées pour cette journée.";
+"🎉 Toutes les boîtes ont été attribuées pour aujourd'hui.";
 
 }
 
 else{
 
-full.style.display="none";
+full.style.display =
+"none";
 
 }
 
 }
 
+
+/*************************************************
+ * TÂCHES
+ *************************************************/
+
+const TASKS = {
+
+filles:[
+"SALLE DE BAIN DES FILLES",
+"SALON + HALL",
+"RIEN POUR TOI AUJOURD'HUI 🎉"
+],
+
+garcons:[
+"SALLE DE BAIN",
+"JARDIN + POUBELLES",
+"SALLE À MANGER",
+"ESCALIER ET BUANDERIE",
+"SALON ET HALL",
+"VÉHICULE"
+]
+
+};
+
+
+/*************************************************
+ * OUVRIR UNE BOÎTE AU HASARD
+ *************************************************/
 
 async function openRandomBox(){
 
 const name =
-document.getElementById(
-"name"
-).value.trim();
+document
+.getElementById("name")
+.value
+.trim();
 
 
 if(!name){
@@ -534,8 +657,12 @@ return;
 
 const available =
 TASKS[group]
-.map((_,index)=>index)
-.filter(index =>
+.map(
+(_,index) =>
+index
+)
+.filter(
+index =>
 !used.includes(index)
 );
 
@@ -556,31 +683,37 @@ available.length
 ];
 
 
-document.getElementById(
-"result"
-).style.display="block";
+document
+.getElementById("result")
+.style.display =
+"block";
 
 
-document.getElementById(
-"result"
-).innerHTML =
-"🎁 Ta boîte s’ouvre…";
+document
+.getElementById("result")
+.innerHTML =
+"🎁 Ta boîte s'ouvre…";
 
 
 setTimeout(
-()=>pick(index),
+() => pick(index),
 650
 );
 
 }
 
 
+/*************************************************
+ * ATTRIBUER LA BOÎTE
+ *************************************************/
+
 async function pick(index){
 
 const name =
-document.getElementById(
-"name"
-).value.trim();
+document
+.getElementById("name")
+.value
+.trim();
 
 
 if(!name){
@@ -598,7 +731,9 @@ try{
 
 const response =
 await fetch(
+
 API_URL,
+
 {
 
 method:"POST",
@@ -620,7 +755,9 @@ name:name
 
 })
 
-});
+}
+
+);
 
 
 const data =
@@ -633,13 +770,38 @@ used =
 data.used || [];
 
 
-document.getElementById(
-"result"
-).innerHTML =
-
-"🎉 "+name+
-", ta tâche est :<br><br>"+
+const task =
 TASKS[group][data.index];
+
+
+if(
+group === "filles" &&
+data.index === 2
+){
+
+document
+.getElementById("result")
+.innerHTML =
+
+"🌸 <br>" +
+name +
+", aujourd'hui tu n'as aucune tâche !<br><br>" +
+"🎉 Profite de ta journée !";
+
+}
+
+else{
+
+document
+.getElementById("result")
+.innerHTML =
+
+"🎉 " +
+name +
+", ta tâche est :<br><br>" +
+task;
+
+}
 
 
 render();
@@ -656,6 +818,7 @@ alert(
 data.message ||
 "Cette boîte vient d'être prise."
 );
+
 
 render();
 
@@ -674,15 +837,62 @@ alert(
 }
 
 
-if(allowed()){
+/*************************************************
+ * DÉMARRAGE
+ *************************************************/
 
-document.getElementById(
-"game"
-).style.display="block";
+async function start(){
+
+try{
+
+const response =
+await fetch(
+
+API_URL +
+"?action=status&group=filles"
+
+);
+
+
+const data =
+await response.json();
+
+
+if(data.closed){
+
+document
+.getElementById("closed")
+.style.display =
+"block";
+
+return;
 
 }
+
+
+document
+.getElementById("game")
+.style.display =
+"block";
+
+}
+
+catch(error){
+
+document
+.getElementById("closed")
+.style.display =
+"block";
+
+}
+
+}
+
+
+start();
 
 </script>
 
 </body>
+
 </html>
