@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Une petite surprise 👀</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#374151,#111827 65%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff}
+.card{width:min(100%,480px);padding:32px 26px;border:1px solid #ffffff25;border-radius:28px;background:#ffffff10;backdrop-filter:blur(12px);box-shadow:0 24px 80px #0006;text-align:center}
+.emoji{font-size:58px}.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#fbbf24;font-size:12px;font-weight:800}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:14px 0}
+p{color:#d1d5db;line-height:1.6}.reveal{display:none;margin-top:24px;padding:22px;border-radius:20px;background:#fff;color:#111827}
+.reveal h2{margin:0 0 10px;font-size:24px}.address{font-size:18px;font-weight:700;line-height:1.5}
+button,a{display:inline-block;border:0;border-radius:999px;padding:14px 22px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}
+button{margin-top:16px;background:#fbbf24;color:#111827}a{margin-top:16px;background:#111827;color:#fff}
+.small{font-size:12px;color:#9ca3af;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="emoji">🎁</div>
+<div class="eyebrow">Message très important</div>
+<h1>Tu as été choisie pour une mission secrète…</h1>
+<p>Appuie sur le bouton pour découvrir une information capitale. Promis, c’est presque sérieux. 😇</p>
+<button id="open">Découvrir la surprise 👀</button>
+<section class="reveal" id="reveal" aria-live="polite">
+<div style="font-size:42px">😂📍</div>
+<h2> SURPRISE ! </h2>
+<p>Tu viens officiellement de localiser…</p>
+<h2>Manedji Myisse</h2>
+<div class="address">12 boulevard Clemenceau<br>72100 Le Mans</div>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12+Boulevard+Clemenceau%2C+72100+Le+Mans%2C+France" target="_blank" rel="noopener">Lancer l’itinéraire 🧭</a>
+<p style="font-size:13px;color:#6b7280;margin-bottom:0">Fin de la mission. Merci de garder ton sérieux… si tu y arrives. 🤣</p>
+</section>
+<div class="small">Une surprise préparée avec humour 😉</div>
+</main>
+<script>
+document.getElementById('open').addEventListener('click',function(){
+ document.getElementById('reveal').style.display='block';
+ this.style.display='none';
+});
+</script>
+</body>
+</html>
