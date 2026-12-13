@@ -43,21 +43,36 @@ const activities=[
 ["💋","Fellation","Un moment de plaisir oral à proposer si vous en avez tous les deux envie, sans pression.","Intimité"],
 ["🍑","Fessée","Un jeu de sensations à évoquer et à essayer uniquement si vous en avez tous les deux envie, en définissant vos limites et un mot d’arrêt.","Intimité"]
 ];
-let previous=-1, selectedCategory="Toutes";
+let selectedCategory="Toutes";
+const drawnByCategory=new Map();
 const $=id=>document.getElementById(id);
 function drawActivity(){
  const pool=activities.map((a,i)=>({a,i})).filter(x=>selectedCategory==="Toutes"||x.a[3]===selectedCategory);
  if(!pool.length)return;
- let choices=pool.filter(x=>x.i!==previous);if(!choices.length)choices=pool;
- const picked=choices[Math.floor(Math.random()*choices.length)],[emoji,name,desc]=picked.a;
- previous=picked.i;$("gift").classList.add("hidden");$("activity").classList.remove("hidden");$("again").classList.remove("hidden");
+ // En mode « Toutes », on évite aussi de reproposer une activité déjà tirée
+ // dans sa propre catégorie pendant le cycle en cours.
+ const keyFor=x=>x.a[3];
+ let available=pool.filter(x=>{
+   const used=drawnByCategory.get(keyFor(x))||new Set();
+   return !used.has(x.i);
+ });
+ if(!available.length){
+   // Le cycle est terminé pour la catégorie sélectionnée : on le réinitialise.
+   if(selectedCategory==="Toutes"){
+     for(const cat of ["Complicité","Jeux & défis","Détente","Intimité"])drawnByCategory.set(cat,new Set());
+   } else drawnByCategory.set(selectedCategory,new Set());
+   available=pool;
+ }
+ const picked=available[Math.floor(Math.random()*available.length)],[emoji,name,desc,category]=picked.a;
+ if(!drawnByCategory.has(category))drawnByCategory.set(category,new Set());
+ drawnByCategory.get(category).add(picked.i);
+ $("gift").classList.add("hidden");$("activity").classList.remove("hidden");$("again").classList.remove("hidden");
  $("emoji").textContent=emoji;$("name").textContent=name;$("desc").textContent=desc;$("draw").textContent="Découvrir une activité";
 }
 $("categories").addEventListener("click",e=>{
  const button=e.target.closest("button[data-category]");if(!button)return;
  selectedCategory=button.dataset.category;
  document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b===button));
- previous=-1;
  if(!$("activity").classList.contains("hidden"))drawActivity();
 });
 $("draw").addEventListener("click",drawActivity);
