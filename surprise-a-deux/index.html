@@ -79,7 +79,66 @@ $("categories").addEventListener("click",e=>{
 $("draw").addEventListener("click",drawActivity);
 $("again").addEventListener("click",drawActivity);
 let wishes=[];
-try{wishes=JSON.parse(localStorage.getItem("boiteSurpriseWishes")||"[]");if(!Array.isArray(wishes))wishes=[];}catch(e){wishes=[];}
-function saveWishes(){localStorage.setItem("boiteSurpriseWishes",JSON.stringify(wishes));renderWishes();
+try{
+  wishes=JSON.parse(localStorage.getItem("boiteSurpriseWishes")||"[]");
+  if(!Array.isArray(wishes)) wishes=[];
+}catch(e){wishes=[];}
+function saveWishes(){
+  try{localStorage.setItem("boiteSurpriseWishes",JSON.stringify(wishes));}
+  catch(e){alert("Impossible d’enregistrer la liste sur cet appareil.");}
+  renderWishes();
+}
+function renderWishes(){
+  const list=$("wishlist");
+  list.innerHTML="";
+  if(!wishes.length){
+    const li=document.createElement("li");
+    li.className="empty";
+    li.textContent="Ta liste est encore vide.";
+    list.appendChild(li);
+    return;
+  }
+  wishes.forEach((wish,index)=>{
+    const li=document.createElement("li");
+    const label=document.createElement("span");
+    const remove=document.createElement("button");
+    label.textContent="💗 "+wish;
+    remove.type="button";
+    remove.className="remove";
+    remove.textContent="Retirer";
+    remove.addEventListener("click",()=>{
+      wishes.splice(index,1);
+      saveWishes();
+    });
+    li.append(label,remove);
+    list.appendChild(li);
+  });
+}
+$("wishform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const value=$("wishinput").value.trim();
+  if(!value)return;
+  if(!wishes.some(w=>w.toLocaleLowerCase()===value.toLocaleLowerCase())) wishes.push(value);
+  $("wishinput").value="";
+  saveWishes();
+});
+function makeWishMessage(){
+  return "Ma liste d’envies pour nous deux 💗\\n\\n"+
+    wishes.map((w,i)=>(i+1)+". "+w).join("\\n")+
+    "\\n\\nEt toi, qu’aimerais-tu ajouter ?";
+}
+function shareWishes(scheme){
+  if(!wishes.length){
+    alert("Ajoutez au moins une envie avant de partager la liste.");
+    return;
+  }
+  const body=encodeURIComponent(makeWishMessage());
+  if(scheme==="whatsapp") window.location.href="https://wa.me/?text="+body;
+  else if(scheme==="sms") window.location.href="sms:?&body="+body;
+  else window.location.href="mailto:?subject="+encodeURIComponent("Notre liste d’envies à deux 💗")+"&body="+body;
+}
+$("sharewa").addEventListener("click",()=>shareWishes("whatsapp"));
+$("sharesms").addEventListener("click",()=>shareWishes("sms"));
+$("sharemail").addEventListener("click",()=>shareWishes("mail"));
 renderWishes();
 </script></body></html>
